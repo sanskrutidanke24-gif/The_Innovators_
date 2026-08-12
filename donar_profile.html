@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Donor Profile</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#fff5f5;
+    color:#333;
+}
+
+/* NAVBAR */
+
+.navbar{
+    width:100%;
+    height:70px;
+    background:#c62828;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    box-shadow:0 3px 10px rgba(0,0,0,0.15);
+}
+
+.nav-menu{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+}
+
+.nav-menu a{
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:bold;
+    padding:11px 15px;
+    border-radius:5px;
+}
+
+.nav-menu a:hover{
+    background:rgba(255,255,255,0.20);
+}
+
+.nav-menu a.active{
+    background:white;
+    color:#c62828;
+}
+
+.user-logo{
+    position:absolute;
+    right:25px;
+    width:44px;
+    height:44px;
+    background:white;
+    border-radius:50%;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 2px 7px rgba(0,0,0,0.25);
+}
+
+.user-logo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* PAGE */
+
+.page-heading{
+    width:90%;
+    max-width:1200px;
+    margin:35px auto 25px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.heading-icon{
+    width:55px;
+    height:55px;
+    background:#c62828;
+    color:white;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+}
+
+.page-heading h1{
+    color:#b71c1c;
+    font-size:27px;
+    margin-bottom:5px;
+}
+
+.page-heading p{
+    color:#777;
+    font-size:14px;
+}
+
+/* PROFILE */
+
+.profile-layout{
+    width:90%;
+    max-width:1200px;
+    margin:0 auto 40px;
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:25px;
+}
+
+.profile-card,
+.action-card{
+    background:white;
+    padding:28px;
+    border-radius:12px;
+    border-top:4px solid #c62828;
+    box-shadow:0 4px 15px rgba(0,0,0,0.08);
+}
+
+.profile-card h3,
+.action-card h3{
+    color:#b71c1c;
+    font-size:20px;
+    margin-bottom:20px;
+}
+
+.detail{
+    display:grid;
+    grid-template-columns:180px 25px 1fr;
+    padding:12px 0;
+    border-bottom:1px solid #eee;
+    font-size:14px;
+}
+
+.detail-label{
+    font-weight:bold;
+    color:#555;
+}
+
+.colon{
+    font-weight:bold;
+    color:#c62828;
+}
+
+.detail-value{
+    color:#555;
+    word-break:break-word;
+}
+
+.action-card p{
+    font-size:14px;
+    line-height:1.7;
+    color:#666;
+    margin-bottom:25px;
+}
+
+.edit-btn,
+.history-btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:6px;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.edit-btn{
+    background:#c62828;
+    color:white;
+    margin-bottom:12px;
+}
+
+.edit-btn:hover{
+    background:#a91f1f;
+}
+
+.history-btn{
+    background:#f2f2f2;
+    color:#555;
+    border:1px solid #ddd;
+}
+
+.history-btn:hover{
+    background:#e5e5e5;
+}
+
+/* NO DATA */
+
+.no-data{
+    color:#c62828;
+    font-weight:bold;
+}
+
+@media(max-width:800px){
+
+    .profile-layout{
+        grid-template-columns:1fr;
+    }
+
+    .navbar{
+        overflow-x:auto;
+        padding-right:70px;
+    }
+
+    .nav-menu{
+        white-space:nowrap;
+    }
+
+    .detail{
+        grid-template-columns:140px 20px 1fr;
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+<nav class="nav-menu">
+
+<a href="donar_registration.html">
+Donor
+</a>
+
+<a href="donar_profile.html" class="active">
+Donor Profile
+</a>
+
+<a href="donation_history.html">
+Donation History
+</a>
+
+<a href="#">
+Blood Inventory
+</a>
+
+<a href="#">
+Blood Request
+</a>
+
+<a href="#">
+Notification
+</a>
+
+<a href="#">
+About Us
+</a>
+
+<a href="#">
+Contact Us
+</a>
+
+</nav>
+
+
+<a href="donar_profile.html"
+class="user-logo">
+
+<img
+src="https://static.vecteezy.com/system/resources/previews/008/442/086/original/illustration-of-human-icon-user-symbol-icon-modern-design-on-blank-background-free-vector.jpg"
+alt="User">
+
+</a>
+
+</header>
+
+
+<!-- HEADING -->
+
+<section class="page-heading">
+
+<div class="heading-icon">
+🩸
+</div>
+
+<div>
+
+<h1>
+Donor Profile
+</h1>
+
+<p>
+View and manage your profile information.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- PROFILE -->
+
+<div class="profile-layout">
+
+
+<!-- PROFILE INFORMATION -->
+
+<div class="profile-card">
+
+<h3>
+Profile Information
+</h3>
+
+
+<div class="detail">
+
+<span class="detail-label">
+Donor ID
+</span>
+
+<span class="colon">
+:
+</span>
+
+<span class="detail-value"
+id="donorId">
+</span>
+
+</div>
+
+
+<div class="detail">
+
+<span class="detail-label">
+Full Name
+</span>
+
+<span class="colon">
+:
+</span>
+
+<span class="detail-value"
+id="fullName">
+</span>
+
+</div>
+
+
+<div class="detail">
+
+<span class="detail-label">
+Blood Group
+</span>
+
+<span class="colon">
+:
+</span>
+
+<span class="detail-value"
+id="bloodGroup">
+</span>
+
+</div>
+
+
+<div class="detail">
+
+<span class="detail-label">
+Age
+</span>
+
+<span class="colon">
+:
+</span>
+
+<span class="detail-value"
+id="age">
+</span>
+
+</div>
+
+
+<div class="detail">
+
+<span class="detail-label">
+Gender
+</span>
+
+<span class="colon">
+:
+</span>
+
+<span class="detail-value"
+id="gender">
+</span>
+
+</div>
+
+
+<div class="detail">
+
+<span class="detail-label">
+Contact Number
+</span>
+
+<span class="colon">
+:
+</span>
+
+<span class="detail-value"
+id="contact">
+</span>
+
+</div>
+
+
+<div class="detail">
+
+<span class="detail-label">
+Email ID
+</span>
+
+<span class="colon">
+:
+</span>
+
+<span class="detail-value"
+id="email">
+</span>
+
+</div>
+
+
+<div class="detail">
+
+<span class="detail-label">
+Address
+</span>
+
+<span class="colon">
+:
+</span>
+
+<span class="detail-value"
+id="address">
+</span>
+
+</div>
+
+
+<div class="detail">
+
+<span class="detail-label">
+Weight
+</span>
+
+<span class="colon">
+:
+</span>
+
+<span class="detail-value"
+id="weight">
+</span>
+
+</div>
+
+
+<div class="detail">
+
+<span class="detail-label">
+Last Donation Date
+</span>
+
+<span class="colon">
+:
+</span>
+
+<span class="detail-value"
+id="lastDonation">
+</span>
+
+</div>
+
+
+<div class="detail">
+
+<span class="detail-label">
+Total Donations
+</span>
+
+<span class="colon">
+:
+</span>
+
+<span class="detail-value"
+id="totalDonations">
+0
+</span>
+
+</div>
+
+</div>
+
+
+<!-- RIGHT SIDE -->
+
+<div class="profile-side">
+
+<div class="action-card">
+
+<h3>
+Manage Profile
+</h3>
+
+<p>
+You can update your personal information
+and donor details whenever required.
+</p>
+
+
+<button
+class="edit-btn"
+onclick="editProfile()">
+
+✎ Edit Profile
+
+</button>
+
+
+<button
+class="history-btn"
+onclick="openHistory()">
+
+📋 Donation History
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =========================================
+   GET DONOR DATA
+========================================= */
+
+const data =
+JSON.parse(localStorage.getItem("donorData"));
+
+
+/* =========================================
+   DISPLAY PROFILE DATA
+========================================= */
+
+if(data){
+
+    document.getElementById("donorId")
+    .textContent =
+    data.donorId || "DONOR001";
+
+
+    document.getElementById("fullName")
+    .textContent =
+    data.fullName || "";
+
+
+    document.getElementById("bloodGroup")
+    .textContent =
+    data.bloodGroup || "";
+
+
+    document.getElementById("age")
+    .textContent =
+    data.age || "";
+
+
+    document.getElementById("gender")
+    .textContent =
+    data.gender || "";
+
+
+    document.getElementById("contact")
+    .textContent =
+    data.contact || "";
+
+
+    document.getElementById("email")
+    .textContent =
+    data.email || "";
+
+
+    document.getElementById("address")
+    .textContent =
+    data.address || "";
+
+
+    document.getElementById("weight")
+    .textContent =
+    data.weight
+    ? data.weight + " kg"
+    : "";
+
+
+    document.getElementById("lastDonation")
+    .textContent =
+    formatDate(data.lastDonation);
+
+
+    /*
+       If last donation date exists,
+       show 1 donation.
+    */
+
+    document.getElementById("totalDonations")
+    .textContent =
+    data.lastDonation ? "1" : "0";
+
+}
+
+
+/* =========================================
+   NO DONOR DATA
+========================================= */
+
+else{
+
+    document.getElementById("fullName")
+    .innerHTML =
+    '<span class="no-data">No donor registered</span>';
+
+}
+
+
+/* =========================================
+   DATE FORMAT
+========================================= */
+
+function formatDate(date){
+
+    if(!date){
+        return "";
+    }
+
+    const parts =
+        date.split("-");
+
+    if(parts.length !== 3){
+        return date;
+    }
+
+    return parts[2] + "-" +
+           parts[1] + "-" +
+           parts[0];
+}
+
+
+/* =========================================
+   EDIT PROFILE
+========================================= */
+
+function editProfile(){
+
+    window.location.href =
+        "donar_registration.html";
+}
+
+
+/* =========================================
+   OPEN HISTORY
+========================================= */
+
+function openHistory(){
+
+    window.location.href =
+        "donation_history.html";
+}
+
+</script>
+
+</body>
+</html>

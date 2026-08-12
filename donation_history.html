@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Donation History</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#fff5f5;
+    color:#333;
+}
+
+/* NAVBAR */
+
+.navbar{
+    width:100%;
+    height:70px;
+    background:#c62828;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    box-shadow:0 3px 10px rgba(0,0,0,0.15);
+}
+
+.nav-menu{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+}
+
+.nav-menu a{
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:bold;
+    padding:11px 15px;
+    border-radius:5px;
+}
+
+.nav-menu a:hover{
+    background:rgba(255,255,255,0.20);
+}
+
+.nav-menu a.active{
+    background:white;
+    color:#c62828;
+}
+
+.user-logo{
+    position:absolute;
+    right:25px;
+    width:44px;
+    height:44px;
+    background:white;
+    border-radius:50%;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 2px 7px rgba(0,0,0,0.25);
+}
+
+.user-logo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+
+/* HEADING */
+
+.page-heading{
+    width:90%;
+    max-width:1200px;
+    margin:35px auto 25px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.heading-icon{
+    width:55px;
+    height:55px;
+    background:#c62828;
+    color:white;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+}
+
+.page-heading h1{
+    color:#b71c1c;
+    font-size:27px;
+    margin-bottom:5px;
+}
+
+.page-heading p{
+    color:#777;
+    font-size:14px;
+}
+
+
+/* HISTORY */
+
+.history-card{
+    width:90%;
+    max-width:1200px;
+    margin:0 auto;
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    border-top:4px solid #c62828;
+    box-shadow:0 4px 15px rgba(0,0,0,0.08);
+    overflow-x:auto;
+}
+
+.history-table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:850px;
+}
+
+.history-table th{
+    background:#c62828;
+    color:white;
+    padding:14px 12px;
+    font-size:13px;
+    text-align:left;
+}
+
+.history-table td{
+    padding:15px 12px;
+    border-bottom:1px solid #eee;
+    font-size:13px;
+    height:50px;
+}
+
+.history-table tr:hover{
+    background:#fff8f8;
+}
+
+
+/* STATUS */
+
+.status{
+    display:inline-block;
+    padding:5px 10px;
+    border-radius:20px;
+    background:#e8f5e9;
+    color:#2e7d32;
+    font-size:12px;
+    font-weight:bold;
+}
+
+
+/* NO DATA */
+
+.no-history{
+    text-align:center;
+    padding:35px !important;
+    color:#777;
+    font-size:14px;
+}
+
+
+/* TIP */
+
+.tip{
+    width:90%;
+    max-width:1200px;
+    margin:20px auto;
+    background:#fff0f0;
+    border-left:4px solid #c62828;
+    padding:15px 18px;
+    border-radius:6px;
+    font-size:13px;
+    color:#666;
+}
+
+
+/* MOBILE */
+
+@media(max-width:800px){
+
+    .navbar{
+        overflow-x:auto;
+        padding-right:70px;
+    }
+
+    .nav-menu{
+        white-space:nowrap;
+    }
+
+    .page-heading{
+        width:92%;
+    }
+
+    .history-card,
+    .tip{
+        width:92%;
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+<nav class="nav-menu">
+
+<a href="donar_registration.html">
+Donor
+</a>
+
+<a href="donar_profile.html">
+Donor Profile
+</a>
+
+<a href="donation_history.html"
+class="active">
+Donation History
+</a>
+
+<a href="#">
+Blood Inventory
+</a>
+
+<a href="#">
+Blood Request
+</a>
+
+<a href="#">
+Notification
+</a>
+
+<a href="#">
+About Us
+</a>
+
+<a href="#">
+Contact Us
+</a>
+
+</nav>
+
+
+<a href="donar_profile.html"
+class="user-logo">
+
+<img
+src="https://static.vecteezy.com/system/resources/previews/008/442/086/original/illustration-of-human-icon-user-symbol-icon-modern-design-on-blank-background-free-vector.jpg"
+alt="User">
+
+</a>
+
+</header>
+
+
+<!-- HEADING -->
+
+<section class="page-heading">
+
+<div class="heading-icon">
+📋
+</div>
+
+<div>
+
+<h1>
+Donation History
+</h1>
+
+<p>
+View your past donation records.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- HISTORY TABLE -->
+
+<div class="history-card">
+
+<table class="history-table">
+
+<thead>
+
+<tr>
+
+<th>
+Donation ID
+</th>
+
+<th>
+Donation Date
+</th>
+
+<th>
+Blood Group
+</th>
+
+<th>
+Units Donated
+</th>
+
+<th>
+Hospital / Blood Bank
+</th>
+
+<th>
+Status
+</th>
+
+</tr>
+
+</thead>
+
+
+<tbody id="historyBody">
+
+<!-- JavaScript will insert data here -->
+
+</tbody>
+
+</table>
+
+</div>
+
+
+<div class="tip">
+
+Tip: Regular blood donation helps in saving lives and keeps you healthy.
+
+</div>
+
+
+<script>
+
+/* =========================================
+   GET DONOR DATA FROM LOCAL STORAGE
+========================================= */
+
+const donorData =
+JSON.parse(localStorage.getItem("donorData"));
+
+const historyBody =
+document.getElementById("historyBody");
+
+
+/* =========================================
+   CHECK DATA
+========================================= */
+
+if(
+    donorData &&
+    donorData.lastDonation
+){
+
+    const row =
+        document.createElement("tr");
+
+
+    row.innerHTML = `
+
+        <td>
+            DONATION001
+        </td>
+
+        <td>
+            ${formatDate(donorData.lastDonation)}
+        </td>
+
+        <td>
+            ${donorData.bloodGroup || "-"}
+        </td>
+
+        <td>
+            1 Unit
+        </td>
+
+        <td>
+            Not Provided
+        </td>
+
+        <td>
+            <span class="status">
+                Completed
+            </span>
+        </td>
+
+    `;
+
+
+    historyBody.appendChild(row);
+
+}
+
+
+/* =========================================
+   NO DONATION DATA
+========================================= */
+
+else{
+
+    const row =
+        document.createElement("tr");
+
+    row.innerHTML = `
+
+        <td colspan="6"
+            class="no-history">
+
+            No donation history available.
+
+            <br><br>
+
+            Please register your
+            last donation date in
+            Donor Registration.
+
+        </td>
+
+    `;
+
+    historyBody.appendChild(row);
+
+}
+
+
+/* =========================================
+   FORMAT DATE
+========================================= */
+
+function formatDate(date){
+
+    if(!date){
+        return "";
+    }
+
+    const parts =
+        date.split("-");
+
+    if(parts.length !== 3){
+        return date;
+    }
+
+    return parts[2] + "-" +
+           parts[1] + "-" +
+           parts[0];
+}
+
+</script>
+
+
+</body>
+</html>
