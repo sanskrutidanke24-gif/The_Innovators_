@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Notifications | Blood Bank</title>
+
+    <link
+        rel="stylesheet"
+        href="notifications.css"
+    >
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="brand">
+
+            <span class="brand-drop">♦</span>
+
+            <span>Blood Bank</span>
+
+        </div>
+
+
+        <nav>
+
+            <a href="#">Home</a>
+
+            <a href="#">Donor Profile</a>
+
+            <a href="#">Donation History</a>
+
+            <a href="#">Blood Inventory</a>
+
+            <a href="#">Blood Request</a>
+
+            <a
+                href="#"
+                class="active"
+            >
+                Notification
+            </a>
+
+            <a href="#">About Us</a>
+
+            <a href="#">Contact Us</a>
+
+        </nav>
+
+
+        <div class="profile-icon">
+            👤
+        </div>
+
+    </header>
+
+
+    <!-- MAIN -->
+
+    <main class="container">
+
+
+        <!-- PAGE TITLE -->
+
+        <section class="page-title">
+
+            <div class="title-icon">
+                💧
+            </div>
+
+            <div>
+
+                <h1>
+                    Notification Details
+                </h1>
+
+                <p>
+                    View your blood request notification details.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SEARCH -->
+
+        <section class="search-area">
+
+            <div class="search-box">
+
+                <span class="search-icon">
+                    🔍
+                </span>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search by blood group, patient name, hospital or location..."
+                >
+
+            </div>
+
+            <button
+                id="searchBtn"
+                class="search-btn"
+            >
+                Search
+            </button>
+
+            <button
+                id="clearBtn"
+                class="clear-btn"
+            >
+                Clear
+            </button>
+
+        </section>
+
+
+        <!-- CONTENT -->
+
+        <div class="content-grid">
+
+
+            <!-- NOTIFICATIONS -->
+
+            <section class="notifications-section">
+
+                <div class="section-heading">
+
+                    <h2>
+                        🔔 Blood Request Notifications
+                    </h2>
+
+                    <span id="requestCount">
+                        0 Requests
+                    </span>
+
+                </div>
+
+
+                <div id="notificationContainer">
+
+                    <div class="loading">
+                        Loading notifications...
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- GUIDELINES -->
+
+            <aside class="guidelines">
+
+                <h2>
+                    ⓘ Important Guidelines
+                </h2>
+
+                <ul>
+
+                    <li>
+                        Please review the blood request details carefully.
+                    </li>
+
+                    <li>
+                        Contact the hospital or requester if you can help.
+                    </li>
+
+                    <li>
+                        Verify the blood group before donating blood.
+                    </li>
+
+                    <li>
+                        Your help can save someone's life.
+                    </li>
+
+                </ul>
+
+
+                <div class="guideline-icons">
+
+                    <span>💧</span>
+
+                    <span>♥</span>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+
+    <!-- DONOR MODAL -->
+
+    <div
+        id="donorModal"
+        class="modal hidden"
+    >
+
+        <div class="modal-content">
+
+            <button
+                id="closeModal"
+                class="close-modal"
+            >
+                ×
+            </button>
+
+            <h2>
+                I Can Help ❤️
+            </h2>
+
+            <p>
+                Enter your details to respond to this blood request.
+            </p>
+
+
+            <input
+                type="text"
+                id="donorName"
+                placeholder="Your Name"
+            >
+
+
+            <input
+                type="email"
+                id="donorEmail"
+                placeholder="Your Gmail Address"
+            >
+
+
+            <button
+                id="submitDonation"
+                class="submit-btn"
+            >
+                Send Response
+            </button>
+
+
+            <p
+                id="modalMessage"
+                class="modal-message"
+            ></p>
+
+        </div>
+
+    </div>
+
+
+<script src="notifications.js"></script>
+</body>
+
+</html>
