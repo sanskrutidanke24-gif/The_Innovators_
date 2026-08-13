@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Request Blood - Blood Bank Management System</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Jacques+Francois&display=swap"
+      rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Jacques Francois", Arial, sans-serif;
+    background: #ffffff;
+    color: #333;
+}
+
+/* NAVBAR */
+
+.navbar {
+    width: 100%;
+    height: 70px;
+    background: #b5121b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+
+.navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    height: 100%;
+}
+
+.navigation a {
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    white-space: nowrap;
+}
+
+.navigation a:hover {
+    color: #ffe5e5;
+}
+
+.navigation a.active {
+    font-weight: bold;
+}
+
+.navigation a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: white;
+}
+
+/* USER */
+
+.user-area {
+    position: absolute;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.user-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.user-icon img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+/* MAIN */
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 25px 50px;
+}
+
+/* HEADING */
+
+.heading {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.heading-icon {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 45px;
+}
+
+.heading h1 {
+    color: #a20e17;
+    font-family: "Jacques Francois", serif;
+    font-size: 28px;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+}
+
+.heading p {
+    font-size: 11px;
+    color: #555;
+    line-height: 1.6;
+}
+
+/* CONTENT */
+
+.content {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 22px;
+    align-items: start;
+}
+
+/* REQUEST CARD */
+
+.request-card {
+    background: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.request-card h3 {
+    color: #9f1018;
+    font-family: "Jacques Francois", serif;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+/* REQUEST FOR */
+
+.request-for {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 11px;
+    margin-bottom: 18px;
+}
+
+.request-for > label:first-child {
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.request-for label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.request-for input[type="radio"] {
+    width: 13px;
+    height: 13px;
+    margin: 0;
+    accent-color: #b5121b;
+}
+
+/* FORM */
+
+.form-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 16px;
+}
+
+.form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.small {
+    max-width: 100px;
+}
+
+.form-group label {
+    font-size: 10px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    outline: none;
+    background: white;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #b5121b;
+    box-shadow: 0 0 0 2px rgba(181,18,27,0.08);
+}
+
+textarea {
+    height: 42px;
+    resize: none;
+}
+
+/* BUTTONS */
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.submit-btn {
+    background: #b5121b;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 4px;
+    font-family: "Jacques Francois", Arial, sans-serif;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background: #920e15;
+}
+
+.reset-btn {
+    background: white;
+    color: #333;
+    border: 1px solid #ddd;
+    padding: 10px 18px;
+    border-radius: 4px;
+    font-family: "Jacques Francois", Arial, sans-serif;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.reset-btn:hover {
+    background: #f7f7f7;
+}
+
+/* GUIDELINES */
+
+.guidelines {
+    background: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.guidelines h3 {
+    color: #9f1018;
+    font-family: "Jacques Francois", serif;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.guidelines p {
+    font-size: 10px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+}
+
+.blood-image {
+    text-align: center;
+    font-size: 42px;
+    margin-top: 30px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+
+    .navigation {
+        gap: 16px;
+    }
+
+    .navigation a {
+        font-size: 10px;
+    }
+
+    .user-area {
+        right: 15px;
+    }
+
+    .content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .navbar {
+        height: auto;
+        padding: 15px 10px;
+    }
+
+    .navigation {
+        flex-wrap: wrap;
+        gap: 12px 18px;
+        padding-right: 35px;
+    }
+
+    .navigation a {
+        height: 28px;
+    }
+
+    .user-area {
+        right: 8px;
+    }
+
+    .container {
+        padding: 22px 15px 40px;
+    }
+
+    .heading {
+        align-items: flex-start;
+    }
+
+    .heading h1 {
+        font-size: 22px;
+    }
+
+    .form-row {
+        flex-direction: column;
+    }
+
+    .form-group.small {
+        max-width: none;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .navigation {
+        gap: 8px 12px;
+    }
+
+    .navigation a {
+        font-size: 9px;
+    }
+
+    .user-icon {
+        width: 26px;
+        height: 26px;
+    }
+
+    .heading-icon {
+        font-size: 35px;
+        width: 45px;
+    }
+
+    .heading h1 {
+        font-size: 19px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <nav class="navigation">
+
+        <a href="home.html">Home</a>
+
+        <a href="donor.html">Donor</a>
+
+        <a href="blood-investigation.html">Blood Inventory</a>
+
+        <a href="request-blood.html" class="active">
+            Request Blood
+        </a>
+
+        <a href="notification.html">Notification</a>
+
+        <a href="about-us.html">About Us</a>
+
+        <a href="contact-us.html">Contact Us</a>
+
+    </nav>
+
+    <div class="user-area">
+
+        <div class="user-icon">
+
+            <img
+                src="https://static.vecteezy.com/system/resources/previews/008/442/086/original/illustration-of-human-icon-user-symbol-icon-modern-design-on-blank-background-free-vector.jpg"
+                alt="User"
+            >
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- MAIN -->
+
+<main class="container">
+
+    <section class="heading">
+
+        <div class="heading-icon">
+            🩸
+        </div>
+
+        <div>
+
+            <h1>Blood Request</h1>
+
+            <p>
+                Request blood for yourself or your loved ones.
+            </p>
+
+            <p>
+                You will be notified about the status of your request.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <div class="content">
+
+
+        <!-- FORM -->
+
+        <form
+            class="request-card"
+            id="bloodrequestform"
+        >
+
+            <h3>
+                📋 Request Details
+            </h3>
+
+
+            <div class="request-for">
+
+                <label>
+                    Request For *
+                </label>
+
+                <label>
+
+                    <input
+                        type="radio"
+                        name="request"
+                        value="self"
+                        checked
+                    >
+
+                    Self
+
+                </label>
+
+                <label>
+
+                    <input
+                        type="radio"
+                        name="request"
+                        value="someone"
+                    >
+
+                    Someone Else
+
+                </label>
+
+            </div>
+
+
+            <!-- PATIENT -->
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>
+                        Patient Name *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="patientNameInput"
+                        placeholder="Enter patient name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group small">
+
+                    <label>
+                        Age *
+                    </label>
+
+                    <input
+                        type="number"
+                        id="ageInput"
+                        placeholder="Enter age"
+                        min="1"
+                        max="120"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Gender *
+                    </label>
+
+                    <select id="genderInput" required>
+
+                        <option value="">
+                            Select gender
+                        </option>
+
+                        <option value="Male">
+                            Male
+                        </option>
+
+                        <option value="Female">
+                            Female
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONTACT -->
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>
+                        Contact Number *
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="contactInput"
+                        placeholder="Enter contact number"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Email ID (Optional)
+                    </label>
+
+                    <input
+                        type="email"
+                        id="emailInput"
+                        placeholder="Enter email"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- BLOOD -->
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>
+                        Blood Group *
+                    </label>
+
+                    <select id="bloodGroupInput" required>
+
+                        <option value="">
+                            Select blood group
+                        </option>
+
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Units Required *
+                    </label>
+
+                    <select id="unitsInput" required>
+
+                        <option value="">
+                            Select units
+                        </option>
+
+                        <option value="1">1 Unit</option>
+                        <option value="2">2 Units</option>
+                        <option value="3">3 Units</option>
+                        <option value="4">4 Units</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Preferred Date *
+                    </label>
+
+                    <input
+                        type="date"
+                        id="dateInput"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- HOSPITAL -->
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>
+                        Hospital / Location *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="hospitalInput"
+                        placeholder="Enter hospital or location"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Additional Notes (Optional)
+                    </label>
+
+                    <textarea
+                        id="notesInput"
+                        placeholder="Enter any additional notes"
+                    ></textarea>
+
+                </div>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="buttons">
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                >
+                    ✔ Submit Request
+                </button>
+
+
+                <button
+                    type="reset"
+                    class="reset-btn"
+                >
+                    ↻ Reset
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <!-- GUIDELINES -->
+
+        <aside class="guidelines">
+
+            <h3>
+                ⓘ Important Guidelines
+            </h3>
+
+            <p>
+                🩸 Please ensure the information provided is correct.
+            </p>
+
+            <p>
+                🩸 Our team will verify and process your request.
+            </p>
+
+            <p>
+                🩸 You will be notified about the status via email / SMS.
+            </p>
+
+            <div class="blood-image">
+                🩸 ❤️
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+document
+.getElementById("bloodrequestform")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const patientName =
+        document.getElementById("patientNameInput").value.trim();
+
+    const age =
+        document.getElementById("ageInput").value.trim();
+
+    const gender =
+        document.getElementById("genderInput").value;
+
+    const contact =
+        document.getElementById("contactInput").value.trim();
+
+    const email =
+        document.getElementById("emailInput").value.trim();
+
+    const bloodGroup =
+        document.getElementById("bloodGroupInput").value;
+
+    const units =
+        document.getElementById("unitsInput").value;
+
+    const preferredDate =
+        document.getElementById("dateInput").value;
+
+    const hospital =
+        document.getElementById("hospitalInput").value.trim();
+
+    const notes =
+        document.getElementById("notesInput").value.trim();
+
+
+    /* VALIDATION */
+
+    if (
+        patientName === "" ||
+        age === "" ||
+        gender === "" ||
+        contact === "" ||
+        bloodGroup === "" ||
+        units === "" ||
+        preferredDate === "" ||
+        hospital === ""
+    ) {
+
+        alert("Please fill all required fields.");
+
+        return;
+    }
+
+
+    /* REQUEST ID */
+
+    const requestId =
+        "REQ" +
+        Math.floor(
+            1000 + Math.random() * 9000
+        );
+
+
+    /* REQUEST DATA */
+
+    const requestData = {
+
+        requestId: requestId,
+
+        patientName: patientName,
+
+        age: age,
+
+        gender: gender,
+
+        contact: contact,
+
+        email: email,
+
+        bloodGroup: bloodGroup,
+
+        units: units,
+
+        preferredDate: preferredDate,
+
+        hospital: hospital,
+
+        notes: notes,
+
+        status: "UNDER REVIEW",
+
+        submittedDate: new Date().toLocaleDateString()
+
+    };
+
+
+    /* SAVE DATA */
+
+    localStorage.setItem(
+        "bloodRequest",
+        JSON.stringify(requestData)
+    );
+
+
+    alert(
+        "Blood request submitted successfully!\n\n" +
+        "Request ID: " +
+        requestId
+    );
+
+
+    /* OPEN STATUS PAGE */
+
+    window.location.href =
+        "request-status.html";
+
+});
+
+</script>
+
+</body>
+</html>

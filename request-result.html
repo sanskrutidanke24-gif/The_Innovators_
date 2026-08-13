@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Request Result - Blood Bank Management System</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+href="https://fonts.googleapis.com/css2?family=Jacques+Francois&display=swap"
+rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Jacques Francois", Arial, sans-serif;
+    background: #ffffff;
+    color: #333;
+}
+
+/* NAVBAR */
+
+.navbar {
+    width: 100%;
+    height: 70px;
+    background: #b5121b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.navigation {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+}
+
+.navigation a {
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    white-space: nowrap;
+}
+
+.navigation a:hover {
+    color: #ffe5e5;
+}
+
+.navigation a.active {
+    font-weight: bold;
+}
+
+.navigation a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: white;
+}
+
+/* USER */
+
+.user-area {
+    position: absolute;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.user-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.user-icon img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+/* MAIN */
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 25px 50px;
+}
+
+/* HEADING */
+
+.heading {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.heading-icon {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 43px;
+}
+
+.heading h1 {
+    color: #a20e17;
+    font-family: "Jacques Francois", serif;
+    font-size: 28px;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+}
+
+.heading p {
+    color: #555;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* RESULT CARD */
+
+.result-card {
+    background: #fff;
+    border: 1px solid #e1e1e1;
+    border-radius: 8px;
+    padding: 22px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+.result-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.status-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.approved .status-icon {
+    background: #159447;
+}
+
+.rejected .status-icon {
+    background: #b5121b;
+}
+
+.review .status-icon {
+    background: #e69b00;
+}
+
+.result-header h2 {
+    font-family: "Jacques Francois", serif;
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.approved .result-header h2 {
+    color: #159447;
+}
+
+.rejected .result-header h2 {
+    color: #b5121b;
+}
+
+.review .result-header h2 {
+    color: #e69b00;
+}
+
+.result-header p {
+    font-size: 10px;
+    line-height: 1.6;
+    color: #444;
+}
+
+/* DETAILS */
+
+.details {
+    padding-top: 18px;
+}
+
+.details p {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    font-size: 10px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.details b {
+    color: #333;
+}
+
+.details span {
+    color: #555;
+}
+
+/* BUTTON */
+
+.back {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.back button {
+    background: #b5121b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-family: "Jacques Francois", Arial, sans-serif;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.back button:hover {
+    background: #920e15;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+
+    .navigation {
+        gap: 16px;
+    }
+
+    .navigation a {
+        font-size: 10px;
+    }
+
+    .user-area {
+        right: 15px;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .navbar {
+        height: auto;
+        padding: 15px 10px;
+    }
+
+    .navigation {
+        flex-wrap: wrap;
+        gap: 10px 16px;
+        padding-right: 35px;
+    }
+
+    .navigation a {
+        height: 28px;
+    }
+
+    .container {
+        padding: 22px 15px 40px;
+    }
+
+    .heading {
+        align-items: flex-start;
+    }
+
+    .heading h1 {
+        font-size: 22px;
+    }
+
+    .details p {
+        grid-template-columns: 130px 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .navigation {
+        gap: 7px 10px;
+    }
+
+    .navigation a {
+        font-size: 9px;
+    }
+
+    .user-area {
+        right: 7px;
+    }
+
+    .user-icon {
+        width: 26px;
+        height: 26px;
+    }
+
+    .heading-icon {
+        width: 45px;
+        font-size: 34px;
+    }
+
+    .heading h1 {
+        font-size: 19px;
+    }
+
+    .details p {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <nav class="navigation">
+
+        <a href="home.html">
+            Home
+        </a>
+
+        <a href="donor.html">
+            Donor
+        </a>
+
+        <a href="blood-investigation.html">
+            Blood Inventory
+        </a>
+
+        <a href="request-blood.html">
+            Request Blood
+        </a>
+
+        <a href="request-status.html">
+            Request Status
+        </a>
+
+        <a href="notification.html">
+            Notification
+        </a>
+
+        <a href="about-us.html">
+            About Us
+        </a>
+
+        <a href="contact-us.html">
+            Contact Us
+        </a>
+
+    </nav>
+
+
+    <div class="user-area">
+
+        <div class="user-icon">
+
+            <img
+                src="https://static.vecteezy.com/system/resources/previews/008/442/086/original/illustration-of-human-icon-user-symbol-icon-modern-design-on-blank-background-free-vector.jpg"
+                alt="User"
+            >
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- MAIN -->
+
+<main class="container">
+
+
+<section class="heading">
+
+    <div class="heading-icon">
+        📋
+    </div>
+
+    <div>
+
+        <h1>
+            Request Result
+        </h1>
+
+        <p>
+            Your blood request has been reviewed by the blood bank.
+        </p>
+
+        <p>
+            Below is the final decision on your request.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- RESULT -->
+
+<div id="resultContainer"></div>
+
+
+<div class="back">
+
+    <button onclick="window.location.href='request-status.html'">
+        ← Back to Request Status
+    </button>
+
+</div>
+
+
+</main>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const savedRequest =
+    localStorage.getItem("bloodRequest");
+
+const resultContainer =
+    document.getElementById("resultContainer");
+
+
+/* NO REQUEST */
+
+if (!savedRequest) {
+
+    resultContainer.innerHTML = `
+
+        <div class="result-card">
+
+            <div class="result-header">
+
+                <div
+                    class="status-icon"
+                    style="background:#777;"
+                >
+                    !
+                </div>
+
+                <div>
+
+                    <h2 style="color:#777;">
+                        NO REQUEST FOUND
+                    </h2>
+
+                    <p>
+                        No blood request information is currently available.
+                    </p>
+
+                    <p>
+                        Please submit a blood request first.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* REQUEST FOUND */
+
+else {
+
+    const request =
+        JSON.parse(savedRequest);
+
+
+    const status =
+        (request.status || "UNDER REVIEW").toUpperCase();
+
+
+    let statusClass = "review";
+
+    let icon = "2";
+
+    let title = "REQUEST UNDER REVIEW";
+
+    let message =
+        "Your blood request is currently under review.";
+
+    let secondMessage =
+        "You will be notified when a decision is made.";
+
+
+    /* APPROVED */
+
+    if (status === "APPROVED") {
+
+        statusClass = "approved";
+
+        icon = "✓";
+
+        title = "REQUEST APPROVED";
+
+        message =
+            "Your blood request has been approved.";
+
+        secondMessage =
+            "You will be notified when the blood is ready for delivery.";
+
+    }
+
+
+    /* REJECTED */
+
+    else if (status === "REJECTED") {
+
+        statusClass = "rejected";
+
+        icon = "×";
+
+        title = "REQUEST REJECTED";
+
+        message =
+            "We are unable to approve your blood request.";
+
+        secondMessage =
+            "Please contact the blood bank for more information.";
+
+    }
+
+
+    /* DISPLAY */
+
+    resultContainer.innerHTML = `
+
+        <div class="result-card ${statusClass}">
+
+            <div class="result-header">
+
+                <div class="status-icon">
+                    ${icon}
+                </div>
+
+                <div>
+
+                    <h2>
+                        ${title}
+                    </h2>
+
+                    <p>
+                        ${message}
+                    </p>
+
+                    <p>
+                        ${secondMessage}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="details">
+
+                <p>
+
+                    <b>
+                        Request ID
+                    </b>
+
+                    <span>
+                        ${request.requestId || ""}
+                    </span>
+
+                </p>
+
+
+                <p>
+
+                    <b>
+                        Patient Name
+                    </b>
+
+                    <span>
+                        ${request.patientName || ""}
+                    </span>
+
+                </p>
+
+
+                <p>
+
+                    <b>
+                        Blood Group
+                    </b>
+
+                    <span>
+                        ${request.bloodGroup || ""}
+                    </span>
+
+                </p>
+
+
+                <p>
+
+                    <b>
+                        Units Requested
+                    </b>
+
+                    <span>
+                        ${request.units || ""}
+                    </span>
+
+                </p>
+
+
+                <p>
+
+                    <b>
+                        Request Date
+                    </b>
+
+                    <span>
+                        ${request.preferredDate || ""}
+                    </span>
+
+                </p>
+
+
+                <p>
+
+                    <b>
+                        Hospital / Location
+                    </b>
+
+                    <span>
+                        ${request.hospital || ""}
+                    </span>
+
+                </p>
+
+
+                <p>
+
+                    <b>
+                        Remarks
+                    </b>
+
+                    <span>
+                        ${request.notes || "No remarks"}
+                    </span>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+</script>
+
+</body>
+</html>
