@@ -1,0 +1,806 @@
+/* =====================================================
+   BLOOD INVENTORY FRONTEND
+   ===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Jacques Francois;
+
+    background: #f8f9fa;
+
+    color: #222;
+
+    min-height: 100vh;
+}
+
+
+.navbar {
+
+    width: 100%;
+
+    height: 62px;
+
+    background: #b5121b;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    position: relative;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+
+}
+
+
+
+.nav-menu {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 9px;
+
+}
+
+
+.nav-link {
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 15px;
+
+    font-weight: 500;
+
+    padding: 10px 15px;
+
+    border-radius: 5px;
+
+    transition: all 0.2s ease;
+
+}
+
+
+.nav-link:hover {
+
+     background: transparent;
+
+    color: #fde7ed;
+
+}
+
+
+.nav-link.active {
+
+    color: white;
+
+    font-weight: 700;
+
+    background: transparent;
+
+}
+
+
+.profile-icon {
+
+    position: absolute;
+
+    right: 28px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 42px;
+
+    height: 42px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    color: #5b3a8e;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 21px;
+
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+
+}
+
+
+/* =====================================================
+   MAIN
+   ===================================================== */
+
+.main-container {
+
+    width: 94%;
+
+    max-width: 1450px;
+
+    margin: 55px auto 30px;
+
+}
+
+
+/* ================= CONTENT ================= */
+
+.summary-content {
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+
+.summary-title {
+
+    font-size: 13px;
+
+    color: #333;
+
+    margin-bottom: 4px;
+
+}
+
+
+.summary-content h2 {
+
+    font-size: 27px;
+
+    line-height: 30px;
+
+    color: #111;
+
+    margin-bottom: 3px;
+
+}
+
+
+.summary-content span {
+
+    font-size: 11px;
+
+    color: #777;
+
+}
+
+
+/* =====================================================
+   COMMON SECTION
+   ===================================================== */
+
+.filter-section,
+.inventory-section {
+
+    background: white;
+
+    border: 1px solid #e5e5e5;
+
+    border-radius: 8px;
+
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+
+    margin-bottom: 20px;
+
+}
+
+
+/* =====================================================
+   SECTION TITLE
+   ===================================================== */
+
+.section-title {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 18px 18px 10px;
+
+}
+
+
+.section-title h3 {
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+    color: #222;
+
+}
+
+
+.blood-drop {
+
+    font-size: 17px;
+
+}
+
+
+/* =====================================================
+   FILTER
+   ===================================================== */
+
+.filter-container {
+
+    padding: 8px 18px 20px;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1.2fr 1fr auto;
+
+    gap: 14px;
+
+    align-items: end;
+
+}
+
+
+.filter-field {
+
+    width: 100%;
+
+}
+
+
+.filter-field label {
+
+    display: block;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    color: #333;
+
+    margin-bottom: 7px;
+
+}
+
+
+.filter-field input,
+.filter-field select {
+
+    width: 100%;
+
+    height: 38px;
+
+    border: 1px solid #d8d8d8;
+
+    border-radius: 5px;
+
+    background: white;
+
+    padding: 0 10px;
+
+    font-size: 13px;
+
+    color: #333;
+
+    outline: none;
+
+}
+
+
+.filter-field input::placeholder {
+
+    color: #999;
+
+}
+
+
+.filter-field input:focus,
+.filter-field select:focus {
+
+    border-color: #c8102e;
+
+    box-shadow: 0 0 0 2px #fde7ed;
+
+}
+
+
+/* =====================================================
+   FILTER BUTTONS
+   ===================================================== */
+
+.filter-buttons {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    white-space: nowrap;
+
+}
+
+
+.filter-buttons button {
+
+    height: 38px;
+
+    padding: 0 14px;
+
+    border-radius: 5px;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+
+}
+
+
+/* ================= SEARCH ================= */
+
+.search-button {
+
+    background: #c8102e;
+
+    color: white;
+
+    border: 1px solid #c8102e;
+
+}
+
+
+.search-button:hover {
+
+    background: #a90d26;
+
+}
+
+
+/* ================= CLEAR ================= */
+
+.clear-button {
+
+    background: rgb(231, 226, 226);
+
+    color: #333;
+
+    border: 1px solid #d0d0d0;
+
+}
+
+
+.clear-button:hover {
+
+    background: #f2f2f2;
+
+}
+
+
+/* =====================================================
+   INVENTORY TABLE
+   ===================================================== */
+
+.inventory-section {
+
+    padding-bottom: 18px;
+
+}
+
+
+.inventory-section .section-title {
+
+    padding-bottom: 14px;
+
+}
+
+
+.table-container {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+    padding: 0 18px;
+
+}
+
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    font-size: 13px;
+
+}
+
+
+thead {
+
+    background: #f7f7f7;
+
+}
+
+
+th {
+
+    text-align: left;
+
+    padding: 12px 10px;
+
+    color: #666;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    border-bottom: 1px solid #ddd;
+
+    white-space: nowrap;
+
+}
+
+
+td {
+
+    padding: 11px 10px;
+
+    border-bottom: 1px solid #eeeeee;
+
+    color: #333;
+
+    white-space: nowrap;
+
+}
+
+
+tbody tr:hover {
+
+    background: #fafafa;
+
+}
+
+
+/* =====================================================
+   BLOOD BADGE
+   ===================================================== */
+
+.blood-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-width: 34px;
+
+    height: 23px;
+
+    padding: 0 7px;
+
+    border-radius: 4px;
+
+    background: #c8102e;
+
+    color: white;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+}
+
+
+/* =====================================================
+   STATUS BADGES
+   ===================================================== */
+
+.status-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 4px 10px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+}
+
+
+/* ================= AVAILABLE ================= */
+
+.status-badge.available {
+
+    background: #e8f6ed;
+
+    color: #198754;
+
+}
+
+
+/* ================= RESERVED ================= */
+
+.status-badge.reserved {
+
+    background: #fff4d8;
+
+    color: #a87900;
+
+}
+
+
+/* ================= EXPIRED ================= */
+
+.status-badge.expired {
+
+    background: #fde8e8;
+
+    color: #b00020;
+
+}
+
+
+/* =====================================================
+   TABLE FOOTER
+   ===================================================== */
+
+.table-footer {
+
+    padding: 15px 18px 0;
+
+    font-size: 12px;
+
+    color: #777;
+
+}
+
+
+.table-footer span {
+
+    font-weight: 600;
+
+    color: #222;
+
+}
+
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+.footer {
+
+    width: 100%;
+
+    background: white;
+
+    border-top: 1px solid #e5e5e5;
+
+    text-align: center;
+
+    padding: 17px 10px;
+
+    color: #777;
+
+    font-size: 12px;
+
+    margin-top: 10px;
+
+}
+
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+
+/* ================= TABLET ================= */
+
+@media (max-width: 1150px) {
+
+    .nav-menu {
+
+        gap: 2px;
+
+    }
+
+    .nav-link {
+
+        font-size: 13px;
+
+        padding: 9px 9px;
+
+    }
+
+    .profile-icon {
+
+        right: 15px;
+
+    }
+
+    .summary-cards {
+
+        grid-template-columns: repeat(3, 1fr);
+
+    }
+
+    .filter-container {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+    .filter-buttons {
+
+        grid-column: 1 / -1;
+
+        justify-content: flex-start;
+
+    }
+
+}
+
+
+/* ================= SMALL TABLET ================= */
+
+@media (max-width: 800px) {
+
+    .navbar {
+
+        height: auto;
+
+        padding: 10px 55px 10px 10px;
+
+    }
+
+    .nav-menu {
+
+        flex-wrap: wrap;
+
+    }
+
+    .main-container {
+
+        width: 94%;
+
+        margin-top: 35px;
+
+    }
+
+    .summary-cards {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+    .filter-container {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .filter-buttons {
+
+        grid-column: auto;
+
+        flex-wrap: wrap;
+
+    }
+
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 550px) {
+
+    .summary-cards {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .summary-card {
+
+        min-height: 95px;
+
+    }
+
+    .summary-icon {
+
+        width: 52px;
+
+        height: 52px;
+
+        min-width: 52px;
+
+    }
+
+    .summary-content h2 {
+
+        font-size: 23px;
+
+    }
+
+    .nav-link {
+
+        font-size: 11px;
+
+        padding: 8px 6px;
+
+    }
+
+    .profile-icon {
+
+        width: 36px;
+
+        height: 36px;
+
+        right: 8px;
+
+        font-size: 18px;
+
+    }
+
+    .filter-buttons {
+
+        width: 100%;
+
+    }
+
+    .filter-buttons button {
+
+        flex: 1;
+
+    }
+
+    .section-title {
+
+        padding-left: 14px;
+
+    }
+
+    .table-container {
+
+        padding: 0 10px;
+
+    }
+
+    .table-footer {
+
+        padding-left: 10px;
+
+    }
+
+}
