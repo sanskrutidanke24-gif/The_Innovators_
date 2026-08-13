@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Blood Inventory</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+
+    <!-- =====================================================
+         NAVBAR
+         ===================================================== -->
+
+    <nav class="navbar">
+
+        <div class="nav-menu">
+
+            <a href="#" class="nav-link">
+                Home
+            </a>
+
+            <a href="#" class="nav-link">
+                Donor
+            </a>
+
+            <a href="#" class="nav-link active">
+                Blood Inventory
+            </a>
+
+            <a href="#" class="nav-link">
+                Request Blood
+            </a>
+
+            <a href="#" class="nav-link">
+                Notification
+            </a>
+
+            <a href="#" class="nav-link">
+                About Us
+            </a>
+
+            <a href="#" class="nav-link">
+                Contact Us
+            </a>
+
+        </div>
+
+
+        <!-- Profile Icon -->
+
+        <div class="profile-icon">
+            👤
+        </div>
+
+    </nav>
+
+    <!-- =====================================================
+         MAIN CONTAINER
+         ===================================================== -->
+
+    <main class="main-container">
+
+        <!-- =====================================================
+             SEARCH & FILTER
+             ===================================================== -->
+
+        <section class="filter-section">
+
+
+            <div class="section-title">
+
+                <span class="blood-drop">
+                    🩸
+                </span>
+
+                <h3>
+                    Search & Filter
+                </h3>
+
+            </div>
+
+
+
+            <div class="filter-container">
+
+
+                <!-- Blood Group -->
+
+                <div class="filter-field">
+
+                    <label for="bloodGroup">
+                        Blood Group
+                    </label>
+
+                    <select id="bloodGroup">
+
+                        <option value="">
+                            All Groups
+                        </option>
+
+                        <option value="A+">
+                            A+
+                        </option>
+
+                        <option value="A-">
+                            A-
+                        </option>
+
+                        <option value="B+">
+                            B+
+                        </option>
+
+                        <option value="B-">
+                            B-
+                        </option>
+
+                        <option value="AB+">
+                            AB+
+                        </option>
+
+                        <option value="AB-">
+                            AB-
+                        </option>
+
+                        <option value="O+">
+                            O+
+                        </option>
+
+                        <option value="O-">
+                            O-
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- Search -->
+
+                <div class="filter-field">
+
+                    <label for="search">
+                        Search
+                    </label>
+
+                    <input
+                        type="text"
+                        id="search"
+                        placeholder="Search by Donor ID..."
+                    >
+
+                </div>
+
+
+
+                <!-- Status -->
+
+                <div class="filter-field">
+
+                    <label for="status">
+                        Status
+                    </label>
+
+                    <select id="status">
+
+                        <option value="">
+                            All Status
+                        </option>
+
+                        <option value="available">
+                            Available
+                        </option>
+
+                        <option value="reserved">
+                            Reserved
+                        </option>
+
+                        <option value="expired">
+                            Expired
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- Buttons -->
+
+                <div class="filter-buttons">
+
+                    <button
+                        type="button"
+                        class="search-button"
+                        onclick="searchInventory()"
+                    >
+                        🔍 Search
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="clear-button"
+                        onclick="clearFilters()"
+                    >
+                        ⟳ Clear
+                    </button>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             INVENTORY LIST
+             ===================================================== -->
+
+        <section class="inventory-section">
+
+
+            <div class="section-title">
+
+                  <span class="blood-drop">
+                    🩸
+                </span>
+
+                <h3>
+                    Inventory List
+                </h3>
+
+            </div>
+
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>#</th>
+
+                            <th>Donor ID</th>
+
+                            <th>Blood Group</th>
+
+                            <th>Units</th>
+
+                            <th>Collection Date</th>
+
+                            <th>Expiry Date</th>
+
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="inventoryTable">
+
+
+                        <tr>
+
+                            <td>1</td>
+
+                            <td>DON001</td>
+
+                            <td>
+                                <span class="blood-badge">
+                                    A+
+                                </span>
+                            </td>
+
+                            <td>2</td>
+
+                            <td>01-08-2025</td>
+
+                            <td>31-10-2025</td>
+
+                            <td>
+                                <span class="status-badge available">
+                                    Available
+                                </span>
+                            </td>
+
+                        </tr>
+
+
+
+                        <tr>
+
+                            <td>2</td>
+
+                            <td>DON002</td>
+
+                            <td>
+                                <span class="blood-badge">
+                                    B-
+                                </span>
+                            </td>
+
+                            <td>1</td>
+
+                            <td>02-08-2025</td>
+
+                            <td>01-11-2025</td>
+
+                            <td>
+                                <span class="status-badge available">
+                                    Available
+                                </span>
+                            </td>
+
+                        </tr>
+
+
+
+                        <tr>
+
+                            <td>3</td>
+
+                            <td>DON003</td>
+
+                            <td>
+                                <span class="blood-badge">
+                                    O+
+                                </span>
+                            </td>
+
+                            <td>3</td>
+
+                            <td>03-08-2025</td>
+
+                            <td>02-11-2025</td>
+
+                            <td>
+                                <span class="status-badge available">
+                                    Available
+                                </span>
+                            </td>
+
+                        </tr>
+
+
+
+                        <tr>
+
+                            <td>4</td>
+
+                            <td>DON004</td>
+
+                            <td>
+                                <span class="blood-badge">
+                                    AB+
+                                </span>
+                            </td>
+
+                            <td>1</td>
+
+                            <td>04-07-2025</td>
+
+                            <td>03-10-2025</td>
+
+                            <td>
+                                <span class="status-badge expired">
+                                    Expired
+                                </span>
+                            </td>
+
+                        </tr>
+
+
+
+                        <tr>
+
+                            <td>5</td>
+
+                            <td>DON005</td>
+
+                            <td>
+                                <span class="blood-badge">
+                                    A-
+                                </span>
+                            </td>
+
+                            <td>2</td>
+
+                            <td>05-08-2025</td>
+
+                            <td>04-11-2025</td>
+
+                            <td>
+                                <span class="status-badge reserved">
+                                    Reserved
+                                </span>
+                            </td>
+
+                        </tr>
+
+
+
+                        <tr>
+
+                            <td>6</td>
+
+                            <td>DON006</td>
+
+                            <td>
+                                <span class="blood-badge">
+                                    B+
+                                </span>
+                            </td>
+
+                            <td>1</td>
+
+                            <td>06-08-2025</td>
+
+                            <td>05-11-2025</td>
+
+                            <td>
+                                <span class="status-badge available">
+                                    Available
+                                </span>
+                            </td>
+
+                        </tr>
+
+
+
+                        <tr>
+
+                            <td>7</td>
+
+                            <td>DON007</td>
+
+                            <td>
+                                <span class="blood-badge">
+                                    O-
+                                </span>
+                            </td>
+
+                            <td>2</td>
+
+                            <td>07-08-2025</td>
+
+                            <td>06-11-2025</td>
+
+                            <td>
+                                <span class="status-badge available">
+                                    Available
+                                </span>
+                            </td>
+
+                        </tr>
+
+
+
+                        <tr>
+
+                            <td>8</td>
+
+                            <td>DON008</td>
+
+                            <td>
+                                <span class="blood-badge">
+                                    AB-
+                                </span>
+                            </td>
+
+                            <td>1</td>
+
+                            <td>08-08-2025</td>
+
+                            <td>07-11-2025</td>
+
+                            <td>
+                                <span class="status-badge available">
+                                    Available
+                                </span>
+                            </td>
+
+                        </tr>
+
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+
+            <div class="table-footer">
+
+                Showing
+                <span>1 to 8</span>
+                of
+                <span>8</span>
+                entries
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+    <!-- =====================================================
+         JAVASCRIPT
+         ===================================================== -->
+
+    <script src="js/script.js"></script>
+
+
+</body>
+
+</html>
